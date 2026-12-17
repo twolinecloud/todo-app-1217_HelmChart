@@ -28,7 +28,7 @@ deployment:
     url: registry.turacocloud.com/msap_turaco/turaco
   image:
     name: notification-service-9eip5u73
-    tag: latest
+    tag: "601-369-notification-service-9eip5u73-8d7117a"
     secret: regsecret
   container:
     name: notification-service-9eip5u73
