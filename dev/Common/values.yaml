@@ -4,8 +4,8 @@ ingress:
     bodysize: ["1024M"]
     rewrite_target: /$2
   tls:
-    enabled: -@tlsEnabled@-
-    host: -@host@-
+    enabled: false
+    host: 
   secret:
     name: 
   rule:
@@ -18,15 +18,15 @@ ingress:
       type: ["limit-rps"]
       count: [""]
   whitelist: [""]
-  type: -@ingressType@-
-  class: -@ingressClassName@-
-namespace: -@namespace@-
+  type: haproxy
+  class: haproxy-internal
+namespace: todo-app-1217-dev
 secret:
   name: []
   registry:
     name: regsecret
-    url: -@imageRepoName@-
-    username: -@accessKey@-
-    password: -@secretKey@-
+    url: registry.turacocloud.com/msap_turaco/turaco
+    username: 
+    password: 
     email: info@twolinecloud.com
-pathPrefix: -@pathPrefix@-
+pathPrefix: "/todo-app-1217-dev"
