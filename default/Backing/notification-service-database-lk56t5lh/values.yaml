@@ -1,0 +1,68 @@
+service:
+  port:
+    name: http
+    l4_protocol: TCP
+    port: 3306
+    targetPort: 3306
+  label: notification-service-database-lk56t5lh
+  name: notification-service-database-lk56t5lh
+  selector: notification-service-database-lk56t5lh
+  type:
+  - ClusterIP
+  - NodePort
+statefulset:
+  name: notification-service-database-lk56t5lh
+  spec:
+    name: notification-service-database-lk56t5lh
+    servicename: notification-service-database-lk56t5lh
+  replicas: -@replicas@-
+  container:
+    name: notification-service-database-lk56t5lh
+    port: 3306
+  volume:
+    name: pvc-notification-service-database-lk56t5lh
+  resource:
+    request:
+      memory: -@requestMemory@-
+      cpu: -@requestCpu@-
+    limits:
+      memory: -@limitsMemory@-
+      cpu: -@limitsCpu@-
+  hpa:
+    name: hpa-notification-service-database-lk56t5lh
+    minReplicas: -@minReplicas@-
+    maxReplicas: -@maxReplicas@-
+    enabled: -@hpaEnabled@-
+    cpu: -@cpuAutoScale@-
+    memory: -@memAutoScale@-
+namespace: -@namespace@-
+mysql:
+  dataLayout: pvc
+  configmap:
+    name: config-notification-service-database-lk56t5lh
+  secret:
+    name: secret-notification-service-database-lk56t5lh
+    username: turaco
+    password: "Turaco12!"
+    root_password: "Turaco12!"
+    database: msap
+    dbhost: notification-service-database-lk56t5lh
+    port: 3306
+  statefulset:
+    name: notification-service-database-lk56t5lh
+    image:
+      url: registry.turacocloud.com/turaco-common/mysql:8.0.32
+      pvcUrl: registry.turacocloud.com/turaco-common/mysql:8.4.13
+secret:
+  name: 
+  registry:
+    name: regsecret
+    url: -@imageRepoName@-
+    username: -@accessKey@-
+    password: -@secretKey@-
+    email: info@twolinecloud.com
+pvc:
+  name: pvc-notification-service-database-lk56t5lh
+  storageClass: -@storageClass@-
+  size: 5Gi
+  accessMode: ReadWriteOnce
