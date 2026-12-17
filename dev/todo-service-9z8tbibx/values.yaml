@@ -1,0 +1,58 @@
+service:
+  port:
+    name: http
+    l4_protocol: TCP
+    port: 8080
+    targetPort: 8080
+  label: todo-service-9z8tbibx
+  name: todo-service-9z8tbibx
+  selector: todo-service-9z8tbibx
+  type:
+  - ClusterIP
+  - NodePort
+namespace: -@namespace@-
+pvc:
+  name: pvc-todo-service-9z8tbibx
+  storageClass: 
+  size: 5Gi
+  accessMode: ReadWriteOnce
+pathPrefix: -@pathPrefix@-
+deployment:
+  app:
+    name: todo-service-9z8tbibx
+    type: springboot
+  replicas: -@replicas@-
+  update:
+    type: RollingUpdate
+  repo:
+    url: -@imageRepoName@-
+  image:
+    name: todo-service-9z8tbibx
+    tag: latest
+    secret: -@repoSecret@-
+  container:
+    name: todo-service-9z8tbibx
+    port: 8080
+  volume:
+    name: pvc-todo-service-9z8tbibx
+  resource:
+    request:
+      memory: -@requestMemory@-
+      cpu: -@requestCpu@-
+    limits:
+      memory: -@limitsMemory@-
+      cpu: -@limitsCpu@-
+  backing: 
+    mysql:
+      name: secret-todo-service-database-9vaybc0e
+  secret:
+    name: []
+  configmap:
+    name: []
+  hpa:
+    name: hpa-todo-service-9z8tbibx
+    minReplicas: -@minReplicas@-
+    maxReplicas: -@maxReplicas@-
+    enabled: -@hpaEnabled@-
+    cpu: -@cpuAutoScale@-
+    memory: -@memAutoScale@-
