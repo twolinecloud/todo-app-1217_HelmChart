@@ -28,7 +28,7 @@ deployment:
     url: registry.turacocloud.com/msap_turaco/turaco
   image:
     name: todo-service-9z8tbibx
-    tag: latest
+    tag: "601-367-todo-service-9z8tbibx-fab420b"
     secret: regsecret
   container:
     name: todo-service-9z8tbibx
