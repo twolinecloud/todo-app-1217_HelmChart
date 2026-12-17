@@ -1,0 +1,32 @@
+ingress:
+  name: ["ingress-service-4uhc7mqefa"]
+  proxy:
+    bodysize: ["1024M"]
+    rewrite_target: /$2
+  tls:
+    enabled: -@tlsEnabled@-
+    host: -@host@-
+  secret:
+    name: 
+  rule:
+    host: [null]
+  loadbalancer:
+    address: 
+  limit:
+    connection: [""]
+    rps:
+      type: ["limit-rps"]
+      count: [""]
+  whitelist: [""]
+  type: -@ingressType@-
+  class: -@ingressClassName@-
+namespace: -@namespace@-
+secret:
+  name: []
+  registry:
+    name: regsecret
+    url: -@imageRepoName@-
+    username: -@accessKey@-
+    password: -@secretKey@-
+    email: info@twolinecloud.com
+pathPrefix: -@pathPrefix@-
