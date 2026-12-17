@@ -10,26 +10,26 @@ service:
   type:
   - ClusterIP
   - NodePort
-namespace: -@namespace@-
+namespace: todo-app-1217-dev
 pvc:
   name: pvc-notification-service-9eip5u73
   storageClass: 
   size: 5Gi
   accessMode: ReadWriteOnce
-pathPrefix: -@pathPrefix@-
+pathPrefix: "/todo-app-1217-dev"
 deployment:
   app:
     name: notification-service-9eip5u73
     type: springboot
-  replicas: -@replicas@-
+  replicas: 1
   update:
     type: RollingUpdate
   repo:
-    url: -@imageRepoName@-
+    url: registry.turacocloud.com/msap_turaco/turaco
   image:
     name: notification-service-9eip5u73
     tag: latest
-    secret: -@repoSecret@-
+    secret: regsecret
   container:
     name: notification-service-9eip5u73
     port: 8080
@@ -37,11 +37,11 @@ deployment:
     name: pvc-notification-service-9eip5u73
   resource:
     request:
-      memory: -@requestMemory@-
-      cpu: -@requestCpu@-
+      memory: 250Mi
+      cpu: 0.25
     limits:
-      memory: -@limitsMemory@-
-      cpu: -@limitsCpu@-
+      memory: 0Mi
+      cpu: 0
   backing: 
     mysql:
       name: secret-notification-service-database-lk56t5lh
@@ -51,8 +51,8 @@ deployment:
     name: []
   hpa:
     name: hpa-notification-service-9eip5u73
-    minReplicas: -@minReplicas@-
-    maxReplicas: -@maxReplicas@-
-    enabled: -@hpaEnabled@-
-    cpu: -@cpuAutoScale@-
-    memory: -@memAutoScale@-
+    minReplicas: 1
+    maxReplicas: 1
+    enabled: false
+    cpu: 70
+    memory: 

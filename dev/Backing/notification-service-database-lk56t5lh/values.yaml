@@ -15,7 +15,7 @@ statefulset:
   spec:
     name: notification-service-database-lk56t5lh
     servicename: notification-service-database-lk56t5lh
-  replicas: -@replicas@-
+  replicas: 1
   container:
     name: notification-service-database-lk56t5lh
     port: 3306
@@ -23,19 +23,19 @@ statefulset:
     name: pvc-notification-service-database-lk56t5lh
   resource:
     request:
-      memory: -@requestMemory@-
-      cpu: -@requestCpu@-
+      memory: 250Mi
+      cpu: 0.25
     limits:
-      memory: -@limitsMemory@-
-      cpu: -@limitsCpu@-
+      memory: 0Mi
+      cpu: 0
   hpa:
     name: hpa-notification-service-database-lk56t5lh
-    minReplicas: -@minReplicas@-
-    maxReplicas: -@maxReplicas@-
-    enabled: -@hpaEnabled@-
-    cpu: -@cpuAutoScale@-
-    memory: -@memAutoScale@-
-namespace: -@namespace@-
+    minReplicas: 1
+    maxReplicas: 1
+    enabled: false
+    cpu: 70
+    memory: 
+namespace: todo-app-1217-dev
 mysql:
   dataLayout: pvc
   configmap:
@@ -57,12 +57,12 @@ secret:
   name: 
   registry:
     name: regsecret
-    url: -@imageRepoName@-
-    username: -@accessKey@-
-    password: -@secretKey@-
+    url: registry.turacocloud.com/msap_turaco/turaco
+    username: 
+    password: 
     email: info@twolinecloud.com
 pvc:
   name: pvc-notification-service-database-lk56t5lh
-  storageClass: -@storageClass@-
+  storageClass: nfs-client
   size: 5Gi
   accessMode: ReadWriteOnce

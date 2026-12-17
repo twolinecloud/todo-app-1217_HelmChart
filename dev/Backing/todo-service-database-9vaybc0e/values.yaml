@@ -15,7 +15,7 @@ statefulset:
   spec:
     name: todo-service-database-9vaybc0e
     servicename: todo-service-database-9vaybc0e
-  replicas: -@replicas@-
+  replicas: 1
   container:
     name: todo-service-database-9vaybc0e
     port: 3306
@@ -23,19 +23,19 @@ statefulset:
     name: pvc-todo-service-database-9vaybc0e
   resource:
     request:
-      memory: -@requestMemory@-
-      cpu: -@requestCpu@-
+      memory: 250Mi
+      cpu: 0.25
     limits:
-      memory: -@limitsMemory@-
-      cpu: -@limitsCpu@-
+      memory: 0Mi
+      cpu: 0
   hpa:
     name: hpa-todo-service-database-9vaybc0e
-    minReplicas: -@minReplicas@-
-    maxReplicas: -@maxReplicas@-
-    enabled: -@hpaEnabled@-
-    cpu: -@cpuAutoScale@-
-    memory: -@memAutoScale@-
-namespace: -@namespace@-
+    minReplicas: 1
+    maxReplicas: 1
+    enabled: false
+    cpu: 70
+    memory: 
+namespace: todo-app-1217-dev
 mysql:
   dataLayout: pvc
   configmap:
@@ -57,12 +57,12 @@ secret:
   name: 
   registry:
     name: regsecret
-    url: -@imageRepoName@-
-    username: -@accessKey@-
-    password: -@secretKey@-
+    url: registry.turacocloud.com/msap_turaco/turaco
+    username: 
+    password: 
     email: info@twolinecloud.com
 pvc:
   name: pvc-todo-service-database-9vaybc0e
-  storageClass: -@storageClass@-
+  storageClass: nfs-client
   size: 5Gi
   accessMode: ReadWriteOnce
